@@ -1,0 +1,14 @@
+node_modules
+investment-dashboard/node_modules
+investment-dashboard/.angular
+investment-dashboard/dist
+investment-dashboard/.vscode
+npm-debug.log
+.git
+.gitignore
+README.md
+.env
+.nyc_output
+coverage
+.docker
+dist

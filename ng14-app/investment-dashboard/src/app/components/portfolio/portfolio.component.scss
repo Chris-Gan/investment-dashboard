@@ -1,0 +1,306 @@
+.portfolio {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+// Portfolio Summary Section - Minimalist Design
+.portfolio-summary {
+  padding: 24px 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8eaed;
+  
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+  }
+  
+  .summary-card {
+    background: #ffffff;
+    border: 1px solid #e8eaed;
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      border-color: #dadce0;
+      box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.08);
+    }
+    
+    &.primary {
+      border-color: #1a73e8;
+      
+      .value {
+        color: #1a73e8;
+      }
+    }
+    
+    &.positive {
+      .value, .percentage {
+        color: #137333 !important;
+      }
+    }
+    
+    &.negative {
+      .value, .percentage {
+        color: #d93025 !important;
+      }
+    }
+    
+    .card-header {
+      margin-bottom: 12px;
+      
+      .label {
+        font-size: 12px;
+        font-weight: 500;
+        color: #5f6368;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+    }
+    
+    .card-content {
+      .value {
+        font-size: 24px;
+        font-weight: 400;
+        color: #202124;
+        margin-bottom: 4px;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+      
+      .percentage {
+        font-size: 14px;
+        font-weight: 400;
+        color: #5f6368;
+      }
+      
+      .subtitle {
+        font-size: 12px;
+        color: #5f6368;
+        font-weight: 400;
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+// Filters Section
+.filters-section {
+  padding: 0 32px;
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+}
+
+// Holdings Section
+.holdings-section {
+  flex: 1;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e9ecef;
+    flex-shrink: 0;
+    
+    h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #202124;
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      color: #5f6368;
+    }
+    
+    .filter-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      
+      .filter-count {
+        font-size: 14px;
+        color: #5f6368;
+      }
+    }
+  }
+  
+  // Ensure data table takes remaining space and is scrollable
+  app-data-table {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+// Template Styles
+.security-info {
+  .security-name {
+    font-weight: 500;
+    color: #202124;
+    margin-bottom: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  
+  .security-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    .symbol {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a73e8;
+      background: #e8f0fe;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Roboto Mono', monospace;
+    }
+    
+    .category {
+      font-size: 12px;
+      color: #5f6368;
+      background: #f1f3f4;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  }
+}
+
+.quantity-cell {
+  font-weight: 500;
+  color: #202124;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-cell {
+  .avg-price {
+    font-weight: 500;
+    color: #202124;
+    margin-bottom: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .current-price {
+    font-size: 12px;
+    color: #5f6368;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.value-cell {
+  .market-value {
+    font-weight: 600;
+    color: #202124;
+    margin-bottom: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .portfolio-weight {
+    font-size: 12px;
+    color: #5f6368;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.return-cell {
+  &.positive {
+      color: #34a853;
+  }
+  
+  &.negative {
+    color: #ea4335;
+  }
+  
+  .return-amount {
+    font-weight: 600;
+    margin-bottom: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .return-percentage {
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .portfolio-summary {
+    padding: 20px;
+    
+    .summary-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    
+    .summary-card {
+      padding: 20px;
+      
+      .card-content .value {
+        font-size: 24px;
+      }
+    }
+  }
+  
+  .holdings-section {
+    padding: 20px;
+    
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      
+      h3 {
+        font-size: 18px;
+      }
+    }
+  }
+  
+  .security-info {
+    .security-name {
+      font-size: 13px;
+    }
+    
+    .security-meta {
+      gap: 8px;
+      
+      .symbol, .category {
+        font-size: 11px;
+        padding: 1px 4px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-summary {
+    padding: 16px;
+    
+    .summary-card {
+      padding: 16px;
+      
+      .card-content .value {
+        font-size: 20px;
+      }
+    }
+  }
+  
+  .holdings-section {
+    padding: 16px;
+  }
+}

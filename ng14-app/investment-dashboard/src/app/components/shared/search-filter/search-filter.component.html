@@ -1,0 +1,61 @@
+<mat-card class="search-filter-card">
+  <mat-card-content>
+    <div class="filter-container">
+      <!-- Search Field -->
+      <mat-form-field class="search-field" appearance="outline">
+        <mat-label>{{ mergedConfig.searchPlaceholder }}</mat-label>
+        <input
+          matInput
+          [placeholder]="mergedConfig.searchPlaceholder || ''"
+          [value]="searchTerm"
+          [disabled]="loading"
+          (input)="onSearchInput($any($event.target).value)"
+        />
+        <mat-icon matSuffix>search</mat-icon>
+        <mat-hint *ngIf="hasActiveFilters"> Active filters applied </mat-hint>
+      </mat-form-field>
+
+      <!-- Category Filter -->
+      <mat-form-field
+        *ngIf="mergedConfig.showCategoryFilter && categories.length > 1"
+        class="category-field"
+        appearance="outline"
+      >
+        <mat-label>{{ mergedConfig.categoryLabel }}</mat-label>
+        <mat-select
+          [value]="selectedCategory"
+          [disabled]="loading"
+          (selectionChange)="onCategorySelect($event.value)"
+        >
+          <mat-option
+            *ngFor="let category of categories"
+            [value]="category.value"
+          >
+            {{ category.label }}
+          </mat-option>
+        </mat-select>
+        <mat-hint>
+          {{ filteredCategoriesCount }} categories available
+        </mat-hint>
+      </mat-form-field>
+
+      <!-- Clear Filters Button -->
+      <button
+        mat-raised-button
+        color="accent"
+        class="clear-filters-btn"
+        *ngIf="hasActiveFilters"
+        [disabled]="loading"
+        (click)="onClear()"
+      >
+        <mat-icon>clear</mat-icon>
+        Clear Filters
+      </button>
+
+      <!-- Loading Indicator -->
+      <div *ngIf="loading" class="loading-indicator">
+        <mat-spinner diameter="24"></mat-spinner>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

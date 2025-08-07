@@ -1,0 +1,39 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  background: #ffffff !important;
+  color: #202124 !important;
+  border-bottom: 1px solid #e9ecef;
+
+  .toolbar-icon {
+    margin-right: 12px;
+    color: #1a73e8;
+  }
+
+  .app-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: #202124;
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+  
+  button {
+    color: #5f6368;
+    
+    &:hover {
+      background-color: #f8f9fa;
+      color: #202124;
+    }
+  }
+}
+
+.app-container {
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  background: #f8f9fa;
+}

@@ -1,0 +1,358 @@
+.market {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+// Market Overview Section
+.market-overview {
+  padding: 32px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border-bottom: 1px solid #e9ecef;
+  
+  .overview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    
+    .title-section {
+      h2 {
+        margin: 0 0 8px 0;
+        font-size: 28px;
+        font-weight: 600;
+        color: #202124;
+      }
+      
+      .subtitle {
+        margin: 0;
+        font-size: 16px;
+        color: #5f6368;
+        font-weight: 400;
+      }
+    }
+    
+    .market-stats {
+      display: flex;
+      gap: 24px;
+      
+      .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        min-width: 140px;
+        
+        .stat-label {
+          font-size: 12px;
+          color: #5f6368;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          margin-bottom: 8px;
+        }
+        
+        .stat-value {
+          font-size: 24px;
+          font-weight: 600;
+          color: #202124;
+        }
+      }
+    }
+  }
+}
+
+// Filters Section
+.filters-section {
+  padding: 0 32px;
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+}
+
+// Securities Section
+.securities-section {
+  flex: 1;
+  padding: 32px;
+  max-height: 80vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e9ecef;
+    flex-shrink: 0;
+    
+    h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #202124;
+    }
+    
+    .filter-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      
+      .filter-count {
+        font-size: 14px;
+        color: #5f6368;
+      }
+    }
+  }
+  
+  // Ensure data table takes remaining space and is scrollable
+  app-data-table {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+// Template Styles
+.security-info {
+  .security-name {
+    font-weight: 500;
+    color: #202124;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  
+  .security-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    .symbol {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a73e8;
+      background: #e8f0fe;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Roboto Mono', monospace;
+    }
+    
+    .description {
+      font-size: 12px;
+      color: #5f6368;
+      max-width: 300px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  
+  // Category-specific colors
+  &[data-category="Equity"] {
+    background: #e3f2fd;
+    color: #1976d2;
+  }
+  
+  &[data-category="Bond Fund"] {
+    background: #f3e5f5;
+    color: #7b1fa2;
+  }
+  
+  &[data-category="ETF"] {
+    background: #fff3e0;
+    color: #f57c00;
+  }
+  
+  &[data-category="Sustainable Fund"] {
+    background: #e8f5e8;
+    color: #388e3c;
+  }
+  
+  &[data-category="Income Fund"] {
+    background: #fce4ec;
+    color: #c2185b;
+  }
+  
+  &[data-category="Growth Fund"] {
+    background: #e0f2f1;
+    color: #00695c;
+  }
+  
+  &[data-category="Index Fund"] {
+    background: #f1f8e9;
+    color: #558b2f;
+  }
+  
+  &[data-category="REIT"] {
+    background: #fff8e1;
+    color: #ff8f00;
+  }
+  
+  &[data-category="Commodity"] {
+    background: #efebe9;
+    color: #5d4037;
+  }
+}
+
+.price-cell {
+  font-weight: 600;
+  color: #202124;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+
+.view-details-btn {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  
+  &:hover {
+    background-color: #e8f0fe;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .market-overview {
+    padding: 20px;
+    
+    .overview-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      
+      .title-section h2 {
+        font-size: 24px;
+      }
+      
+      .market-stats {
+        align-self: stretch;
+        justify-content: space-between;
+        gap: 16px;
+        
+        .stat-card {
+          flex: 1;
+          min-width: auto;
+          padding: 16px;
+          
+          .stat-value {
+            font-size: 20px;
+          }
+        }
+      }
+    }
+  }
+  
+  .filters-section {
+    padding: 0 20px;
+  }
+  
+  .securities-section {
+    padding: 20px;
+    
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      
+      h3 {
+        font-size: 18px;
+      }
+      
+      .filter-summary {
+        align-self: stretch;
+        justify-content: space-between;
+      }
+    }
+  }
+  
+  .security-info {
+    .security-name {
+      font-size: 13px;
+    }
+    
+    .security-meta {
+      gap: 8px;
+      
+      .symbol {
+        font-size: 11px;
+        padding: 1px 4px;
+      }
+      
+      .description {
+        font-size: 11px;
+        max-width: 200px;
+      }
+    }
+  }
+  
+  .category-badge {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  
+  .price-cell {
+    font-size: 13px;
+  }
+  
+  .view-details-btn {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .market-overview {
+    padding: 16px;
+    
+    .market-stats {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+  
+  .filters-section {
+    padding: 0 16px;
+  }
+  
+  .securities-section {
+    padding: 16px;
+  }
+  
+  .security-info {
+    .security-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      
+      .description {
+        display: none;
+      }
+    }
+  }
+  
+  .view-details-btn {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}

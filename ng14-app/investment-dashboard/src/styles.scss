@@ -1,0 +1,120 @@
+/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/theming';
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+@include mat-core();
+
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+$investment-dashboard-primary: mat-palette($mat-blue, 600);
+$investment-dashboard-accent: mat-palette($mat-green, A200, A100, A400);
+$investment-dashboard-warn: mat-palette($mat-red);
+
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+$investment-dashboard-theme: mat-light-theme((
+  color: (
+    primary: $investment-dashboard-primary,
+    accent: $investment-dashboard-accent,
+    warn: $investment-dashboard-warn,
+  )
+));
+
+// Include theme styles for core and each component used in your app.
+@include angular-material-theme($investment-dashboard-theme);
+
+// Global styles
+html, body { 
+  height: 100%; 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #fafafa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// Custom Material overrides
+.mat-toolbar {
+  font-weight: 500;
+}
+
+.mat-tab-label {
+  font-weight: 500 !important;
+}
+
+.mat-card {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+  border-radius: 8px !important;
+}
+
+.mat-raised-button {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.12) !important;
+  font-weight: 500;
+}
+
+// Ensure chips don't wrap globally
+.mat-chip {
+  white-space: nowrap !important;
+  
+  .mat-chip-text {
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+}
+
+// Snackbar styling
+.snackbar-success {
+  --mdc-snackbar-container-color: #4caf50;
+  --mdc-snackbar-supporting-text-color: white;
+}
+
+.snackbar-error {
+  --mdc-snackbar-container-color: #f44336;
+  --mdc-snackbar-supporting-text-color: white;
+}
+
+.snackbar-warning {
+  --mdc-snackbar-container-color: #ff9800;
+  --mdc-snackbar-supporting-text-color: white;
+}
+
+.snackbar-info {
+  --mdc-snackbar-container-color: #2196f3;
+  --mdc-snackbar-supporting-text-color: white;
+}
+
+// Utility classes
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 8px !important; }
+.mb-2 { margin-bottom: 16px !important; }
+.mb-3 { margin-bottom: 24px !important; }
+
+.mt-0 { margin-top: 0 !important; }
+.mt-1 { margin-top: 8px !important; }
+.mt-2 { margin-top: 16px !important; }
+.mt-3 { margin-top: 24px !important; }
+
+// Responsive helper classes
+.hide-mobile {
+  @media (max-width: 768px) {
+    display: none !important;
+  }
+}
+
+.hide-desktop {
+  @media (min-width: 769px) {
+    display: none !important;
+  }
+}

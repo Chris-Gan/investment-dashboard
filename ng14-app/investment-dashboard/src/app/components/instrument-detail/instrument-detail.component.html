@@ -1,0 +1,133 @@
+<div class="instrument-detail-container">
+  
+  <!-- Header -->
+  <div class="detail-header">
+    <div class="instrument-info">
+      <h2 class="instrument-name">{{ instrument.name }}</h2>
+      <div class="instrument-meta">
+        <span class="symbol">{{ instrument.symbol }}</span>
+        <mat-chip [color]="getCategoryChipColor(instrument.category)" class="category-chip">
+          {{ instrument.category }}
+        </mat-chip>
+      </div>
+    </div>
+    <div class="price-info">
+      <span class="price-label">Current Price</span>
+      <span class="price-value">{{ formatCurrency(instrument.price) }}</span>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <mat-card class="description-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>info</mat-icon>
+        About This Investment
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="description">{{ instrument.description }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Key Information -->
+  <mat-card class="key-info-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>assessment</mat-icon>
+        Key Information
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Symbol</span>
+          <span class="info-value">{{ instrument.symbol }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Category</span>
+          <span class="info-value">{{ instrument.category }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Current Price</span>
+          <span class="info-value">{{ formatCurrency(instrument.price) }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Investment ID</span>
+          <span class="info-value">{{ instrument.id }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Purchase Form -->
+  <mat-card class="purchase-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>shopping_cart</mat-icon>
+        Purchase Investment
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="purchaseForm" class="purchase-form">
+        
+        <!-- Quantity Input -->
+        <mat-form-field appearance="outline" class="quantity-field">
+          <mat-label>Quantity</mat-label>
+          <input 
+            matInput 
+            type="number" 
+            min="1" 
+            formControlName="quantity"
+            placeholder="Enter quantity">
+          <mat-hint>Number of shares/units to purchase</mat-hint>
+          <mat-error *ngIf="purchaseForm.get('quantity')?.hasError('required')">
+            Quantity is required
+          </mat-error>
+          <mat-error *ngIf="purchaseForm.get('quantity')?.hasError('min')">
+            Quantity must be at least 1
+          </mat-error>
+          <mat-error *ngIf="purchaseForm.get('quantity')?.hasError('pattern')">
+            Please enter a valid whole number
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Cost Summary -->
+        <div class="cost-summary">
+          <div class="cost-breakdown">
+            <div class="cost-item">
+              <span class="cost-label">Price per share:</span>
+              <span class="cost-value">{{ formatCurrency(instrument.price) }}</span>
+            </div>
+            <div class="cost-item">
+              <span class="cost-label">Quantity:</span>
+              <span class="cost-value">{{ purchaseForm.get('quantity')?.value || 0 }}</span>
+            </div>
+            <div class="cost-item total-cost">
+              <span class="cost-label">Total Cost:</span>
+              <span class="cost-value">{{ formatCurrency(totalCost) }}</span>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+</div>
+
+<!-- Dialog Actions -->
+<div class="dialog-actions">
+  <button mat-button (click)="onCancel()" class="cancel-btn">
+    Cancel
+  </button>
+  <button 
+    mat-raised-button 
+    color="primary" 
+    (click)="onPurchase()"
+    [disabled]="!isFormValid"
+    class="purchase-btn">
+    <mat-icon>shopping_cart</mat-icon>
+    Purchase {{ formatCurrency(totalCost) }}
+  </button>
+</div>

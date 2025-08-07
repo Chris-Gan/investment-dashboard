@@ -1,0 +1,51 @@
+<div class="dashboard-container">
+  <!-- Loading Indicator -->
+  <app-loading-spinner *ngIf="isLoading$ | async"></app-loading-spinner>
+
+  <!-- Error Display -->
+  <app-error-display
+    *ngIf="hasErrors$ | async"
+    [errors]="error$ | async"
+    (retry)="onRefreshData()"
+  >
+  </app-error-display>
+
+  <!-- Main Content -->
+  <div
+    class="dashboard-content"
+    *ngIf="!(isLoading$ | async) && !(hasErrors$ | async)"
+  >
+    <mat-tab-group
+      class="dashboard-tabs"
+      [selectedIndex]="(selectedTab$ | async) === 'portfolio' ? 0 : 1"
+      (selectedTabChange)="onTabChange($event)"
+      animationDuration="300ms"
+    >
+      <!-- Portfolio Tab -->
+      <mat-tab label="Portfolio">
+        <ng-template matTabContent>
+          <div class="tab-content">
+            <app-portfolio
+              [portfolio]="portfolio$ | async"
+              [loading]="(loading$ | async)?.portfolio || false"
+            >
+            </app-portfolio>
+          </div>
+        </ng-template>
+      </mat-tab>
+
+      <!-- Market Tab -->
+      <mat-tab label="Market">
+        <ng-template matTabContent>
+          <div class="tab-content">
+            <app-market
+              [instruments]="(instruments$ | async) || []"
+              [loading]="(loading$ | async)?.market || false"
+            >
+            </app-market>
+          </div>
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

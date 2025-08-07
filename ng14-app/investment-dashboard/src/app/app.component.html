@@ -1,0 +1,12 @@
+<mat-toolbar class="app-toolbar">
+  <mat-icon class="toolbar-icon">dashboard</mat-icon>
+  <span class="app-title">{{ title }}</span>
+  <span class="spacer"></span>
+  <button mat-icon-button (click)="onRefresh()" matTooltip="Refresh Data">
+    <mat-icon>refresh</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="app-container">
+  <app-dashboard #dashboard></app-dashboard>
+</div>

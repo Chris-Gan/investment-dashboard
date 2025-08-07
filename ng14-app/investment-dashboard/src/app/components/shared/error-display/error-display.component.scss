@@ -1,0 +1,36 @@
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  height: 100%;
+}
+
+.error-card {
+  max-width: 500px;
+  width: 100%;
+  
+  mat-card-header {
+    .mat-card-avatar {
+      background-color: transparent;
+    }
+  }
+}
+
+.error-messages {
+  margin: 16px 0;
+}
+
+.error-message {
+  margin: 8px 0;
+  color: #d32f2f;
+  font-size: 14px;
+  
+  &:first-child {
+    margin-top: 0;
+  }
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}

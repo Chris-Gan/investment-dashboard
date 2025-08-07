@@ -1,0 +1,102 @@
+<div class="market">
+  <!-- Market Overview -->
+  <div class="market-overview">
+    <div class="overview-header">
+      <div class="title-section">
+        <h2>Market</h2>
+        <p class="subtitle">Browse and invest in stocks</p>
+      </div>
+
+      <div class="market-stats">
+        <div class="stat-card">
+          <div class="stat-label">Available Stocks</div>
+          <div class="stat-value">{{ instruments.length }}</div>
+        </div>
+        <div class="stat-card" *ngIf="hasActiveFilters">
+          <div class="stat-label">Filtered Results</div>
+          <div class="stat-value">{{ totalItems }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search and Filters -->
+  <div class="filters-section">
+    <app-search-filter
+      [searchTerm]="searchTerm"
+      [selectedCategory]="selectedCategory"
+      [categories]="categories"
+      [config]="searchFilterConfig"
+      [loading]="loading"
+      (searchChange)="onSearchChange($event)"
+      (categoryChange)="onCategoryChange($event)"
+      (clearFilters)="onClearFilters()"
+    >
+    </app-search-filter>
+  </div>
+
+  <!-- Securities Table -->
+  <div class="securities-section">
+    <div class="section-header">
+      <h3>Stocks</h3>
+      <div class="filter-summary" *ngIf="hasActiveFilters">
+        <span class="filter-count"
+          >{{ totalItems }} of {{ instruments.length }} results</span
+        >
+      </div>
+    </div>
+
+    <app-data-table
+      [data]="filteredData"
+      [columns]="tableColumns"
+      [config]="tableConfig"
+      [loading]="loading"
+      [totalItems]="totalItems"
+      [currentPage]="currentPage"
+      [pageSize]="pageSize"
+      (pageChange)="onPageChange($event)"
+      (rowClick)="onRowClick($event)"
+      (actionClick)="onActionClick($event)"
+    >
+    </app-data-table>
+  </div>
+
+  <!-- Column Templates -->
+
+  <!-- Security Name Template -->
+  <ng-template #nameTemplate let-item>
+    <div class="security-info">
+      <div class="security-name">{{ item.name }}</div>
+      <div class="security-meta">
+        <span class="symbol">{{ item.symbol }}</span>
+        <span class="description">{{ item.description }}</span>
+      </div>
+    </div>
+  </ng-template>
+
+  <!-- Category Template -->
+  <ng-template #categoryTemplate let-item>
+    <span class="category-badge" [attr.data-category]="item.category">
+      {{ item.category }}
+    </span>
+  </ng-template>
+
+  <!-- Price Template -->
+  <ng-template #priceTemplate let-item>
+    <div class="price-cell">
+      {{ formatCurrency(item.price) }}
+    </div>
+  </ng-template>
+
+  <!-- Actions Template -->
+  <ng-template #actionsTemplate let-item>
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="onViewDetails(item); $event.stopPropagation()"
+      class="view-details-btn"
+    >
+      View Details
+    </button>
+  </ng-template>
+</div>

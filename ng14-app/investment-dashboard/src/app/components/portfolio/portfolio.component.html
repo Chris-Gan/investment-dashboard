@@ -1,0 +1,148 @@
+<div class="portfolio">
+  <!-- Portfolio Summary -->
+  <div class="portfolio-summary">
+    <div class="summary-grid">
+      <!-- Total Value Card -->
+      <div class="summary-card primary">
+        <div class="card-header">
+          <span class="label">Portfolio Value</span>
+        </div>
+        <div class="card-content">
+          <div class="value">{{ formatCurrency(totalValue) }}</div>
+        </div>
+      </div>
+
+      <!-- Total Invested Card -->
+      <div class="summary-card">
+        <div class="card-header">
+          <span class="label">Total Invested</span>
+        </div>
+        <div class="card-content">
+          <div class="value">{{ formatCurrency(totalInvested) }}</div>
+        </div>
+      </div>
+
+      <!-- Total Return Card -->
+      <div
+        class="summary-card"
+        [class.positive]="isPositiveReturn"
+        [class.negative]="!isPositiveReturn"
+      >
+        <div class="card-header">
+          <span class="label">Total Return</span>
+        </div>
+        <div class="card-content">
+          <div class="value">{{ formatCurrency(totalReturn) }}</div>
+          <div class="percentage">
+            {{ formatPercentage(totalReturnPercentage) }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Holdings Count -->
+      <div class="summary-card">
+        <div class="card-header">
+          <span class="label">Holdings</span>
+        </div>
+        <div class="card-content">
+          <div class="value">{{ portfolioItems.length }}</div>
+          <div class="subtitle">Securities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search and Filters -->
+  <div class="filters-section">
+    <app-search-filter
+      [searchTerm]="searchTerm"
+      [selectedCategory]="selectedCategory"
+      [categories]="categories"
+      [config]="searchFilterConfig"
+      [loading]="loading"
+      (searchChange)="onSearchChange($event)"
+      (categoryChange)="onCategoryChange($event)"
+      (clearFilters)="onClearFilters()"
+    >
+    </app-search-filter>
+  </div>
+
+  <!-- Holdings Table -->
+  <div class="holdings-section">
+    <div class="section-header">
+      <h3>Holdings</h3>
+      <div class="filter-summary" *ngIf="hasActiveFilters">
+        <span class="filter-count"
+          >{{ totalItems }} of {{ portfolioItems.length }} holdings</span
+        >
+      </div>
+      <span class="subtitle" *ngIf="!hasActiveFilters"
+        >{{ portfolioItems.length }} securities</span
+      >
+    </div>
+
+    <app-data-table
+      [data]="filteredData"
+      [columns]="tableColumns"
+      [config]="tableConfig"
+      [loading]="loading"
+      [totalItems]="totalItems"
+      [currentPage]="currentPage"
+      [pageSize]="pageSize"
+      (pageChange)="onPageChange($event)"
+    >
+    </app-data-table>
+  </div>
+
+  <!-- Column Templates -->
+
+  <!-- Security Name Template -->
+  <ng-template #nameTemplate let-item>
+    <div class="security-info">
+      <div class="security-name">{{ item.name }}</div>
+      <div class="security-meta">
+        <span class="symbol">{{ item.symbol }}</span>
+        <span class="category">{{ item.category }}</span>
+      </div>
+    </div>
+  </ng-template>
+
+  <!-- Quantity Template -->
+  <ng-template #quantityTemplate let-item>
+    <div class="quantity-cell">
+      {{ item.quantity | number : "1.0-0" }}
+    </div>
+  </ng-template>
+
+  <!-- Price Template -->
+  <ng-template #priceTemplate let-item>
+    <div class="price-cell">
+      <div class="avg-price">{{ formatCurrency(item.avgBuyPrice) }}</div>
+      <div class="current-price">{{ formatCurrency(item.currentPrice) }}</div>
+    </div>
+  </ng-template>
+
+  <!-- Value Template -->
+  <ng-template #valueTemplate let-item>
+    <div class="value-cell">
+      <div class="market-value">{{ formatCurrency(item.currentValue) }}</div>
+      <div class="portfolio-weight">
+        {{ formatPercentage(item.portfolioPercentage) }}
+      </div>
+    </div>
+  </ng-template>
+
+  <!-- Return Template -->
+  <ng-template #returnTemplate let-item>
+    <div
+      class="return-cell"
+      [class.positive]="item.totalReturn >= 0"
+      [class.negative]="item.totalReturn < 0"
+    >
+      <div class="return-amount">{{ formatCurrency(item.totalReturn) }}</div>
+      <div class="return-percentage">
+        {{ formatPercentage(item.totalReturnPercentage) }}
+      </div>
+    </div>
+  </ng-template>
+</div>
