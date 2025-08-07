@@ -66,12 +66,29 @@ The application will be available at `http://localhost:4200`
 
 ## 🐳 Docker Setup (Alternative)
 
-### Using Docker Compose
+### Quick Start Script (Windows)
+
+I've prepared a convenient PowerShell script for Windows users:
+
+```powershell
+cd ng14-app
+.\dev.ps1
+```
+
+This script will:
+
+- Build the Docker image with hot reloading enabled
+- Start the development server
+- Display helpful information about the running app
+
+### Manual Docker Setup
 
 ```bash
 cd ng14-app
 docker-compose up
 ```
+
+OR
 
 ## 📂 Project Structure
 
